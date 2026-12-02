@@ -44,7 +44,16 @@ with the released matrix of V rows, so rm16_valid reproduces pm_semfig2.csv
 Placements: flat comb; fs4 and fs8 comb and adapted. Frames 200,000 below
 12 dB, 2,000,000 from 12 dB on.
 Part extra: fs8 adapted at 16, 18, 20 dB with 20e6, 100e6, 1e9 frames (the
-released frame counts of pm_semfig2.csv).
+released frame counts of pm_semfig2.csv). The released runs are
+  --part extra --snr 16                              -> oma15_extra_16.csv
+  --part extra --snr 18 --chunk 5000 --seed_base 9600
+                                     -> oma15_extra_18_c5000_s9600.csv
+(released as data/pm/pm_oma15_extra_16.csv and
+pm_oma15_extra_18_c5000_s9600.csv). The 16 dB run reproduces the released
+point of pm_semfig2.csv exactly (113 errors in 2e7 frames). The 18 dB run
+uses other chunks and seeds, so it is an independent run of the same point
+(29 errors in 1e8 frames against 36 released). The 20 dB point keeps the
+2,000,000 frames of part coded.
 
 Outputs (in --out): oma15_uncoded.csv, oma15_coded.csv, oma15_extra.csv,
 columns channel, placement, scheme, snr_db, frames, tokens, errors, ter,

@@ -1,5 +1,8 @@
 """Crossing SNRs from which coded OMA leads the masks (pairs of Fig. 2,
-Section IV). Input pm_oma15_compare.csv or a file with its columns.
+Section IV). Input data/pm/pm_semfig2.csv (the 16-bit curves of Fig. 2);
+it gives the column '16 bits, Fig. 2' of Table R2 of the response, the rows
+coded_*_released of pm_oma15_crossings.csv.
+Run: python3 crossings.py <path to data/pm/pm_semfig2.csv>
 
 Interpolation: log10 of the error rate, linear in SNR between the two
 neighbouring 2 dB points where (coded - masks) changes sign from + to -

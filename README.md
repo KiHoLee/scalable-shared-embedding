@@ -135,7 +135,7 @@ written before the SER was defined call the TER `ser`, so the columns of
 | `code/replot_pm.py` | Every figure of the study from `data/pm/` (plotting only) |
 | `code/sse_lib.py`, `code/rev_channel.py` | Shared helpers and the channel simulator, used by both designs |
 | `code/checks/` | Checks of the analysis and of the comparisons: the Gaussian term (6) and the union sums with and without overlap (`gauss_check.py`, `atom_diag.py`, `long_sim.py`, `summarize.py`, `groups.py`), the isotropy of the codebooks behind Proposition 2 (`iso_check.py`, `iso_rank.py`, `iso_ref.py`, `iso_summary.py`, `iso_check2.py`), OMA with 15 bits per token (`exp_oma15.py`, `exp_oma15_sem.py`, `exp_oma15_nearfar.py`, `exp_oma15_nmse.py`, `analyze_oma15.py`, `crossings.py`, `crossings_nmse.py`, `flat_gap.py`), the cost of the gains at the transmitter (`fbq.py`, `fb_table.py`, `csi_table.py`) and the decoding complexity (`timing.py`) |
-| `data/pm/` | Every result of the low-dimensional-mask study (106 CSV and JSON files) |
+| `data/pm/` | Every result of the low-dimensional-mask study (108 CSV and JSON files) |
 | `fig/fig1_pm.tex`, `fig/fig1_pm.pdf` | Fig. 1, standalone TikZ source and PDF |
 | `fig/fig2_pm.pdf`, `fig/fig4_pm.pdf`, `fig/fig5_pm.pdf` | Figs. 2, 3 and 4 of the paper |
 | `fig/fig3_pm.pdf`, `fig/fig_codebook_pm.pdf` | Supplementary figures, the content step and the codebooks |
@@ -229,7 +229,7 @@ number of blocks of an adapted mask, and J = 64 is the full-length mask.
 | OMA ahead under flat fading with an NMSE of 0.05 or more | `exp_pm.py --part channel` | `pm_channel_eval.csv` |
 | Accuracy of the Gaussian term (6) (Section III-B). Without overlap (6) is exact. For masks with ι_u up to 3, from no overlap to full overlap and at rho = 0 and 0.9, the sums (5) with (6) stay above the simulated TER and SER at every point with 100 or more token errors (157 of 160 points, ratios from 1.005 for the TER and 1.002 for the SER), at a fixed gain and under Rayleigh fading. (6) underrates the pairwise error of some frequent wrong tokens (rows `pep_pw`) and, for masks whose overlap has opposite signs, of near neighbors in frames where another user sends the same token (`pm_gauss_atoms.csv`, ratio about 1.09 without those frames) | `checks/gauss_check.py`, `checks/atom_diag.py`, `checks/long_sim.py`, `checks/summarize.py` | `pm_gauss_pep.csv` (rows `pep_nn` and `pep_pw`, column `ratio`), `pm_gauss_union.csv` (columns `ratio_ter`, `ratio_ser` and the ratios per frame kind), `pm_gauss_atoms.csv`, `pm_gauss_long20.json` (40,000,000-frame runs at 20 dB for the two cases with too few errors in the main run), `pm_gauss_table.csv` (ranges per case) |
 | Deviation of the BERT and GTR codebooks from isotropy and its effect on Proposition 2 (Section III-B). The eigenvalues of d Σ_v p_v e_v e_vᵀ range from 0.44 to 2.57 (BERT) and from 0.44 to 3.26 (GTR). For five draws of the rotation R the TER and SER follow ι_u with Spearman rank correlations from 0.85 to 0.96 over the fixed and trained masks, and from 0.84 on the masks of `pm_boundov.csv`, and are lowest for ι_u near zero | `checks/iso_check.py --part stats`, `--part sim --sources bert`, `--part sim --sources gtr --tag _gtr`, then `checks/iso_rank.py`, `checks/iso_ref.py`, `checks/iso_summary.py`, `checks/iso_check2.py` | `pm_iso_stats.json`, `pm_iso_sim_bert.csv`, `pm_iso_sim_gtr.csv`, `pm_iso_rank.json`, `pm_iso_train_bert.json`, `pm_iso_train_gtr.json` (fields `gamma` and `iota` of every trained entry), `pm_iso_summary.json` (fields `eig_min`, `eig_max`, `spearman_ter`, `spearman_ser`) |
-| OMA with 15 bits per token (Section IV). As V = 30,522 < 2^15, the top bit of every 16-bit index is zero. Coded OMA decoded over the 2^15 codewords of the subcode of RM(2,5) moves the SNRs from which coded OMA leads by at most 0.16 dB. Uncoded OMA that sends 15 bits with the energy of the zero bit spread over them (+0.28 dB per bit), or that repeats one bit, changes no comparison stated in Section IV. With imperfect gains and an NMSE of 0.05 or 0.1 it leads the trained entry from 0.8 to 1.6 dB lower SNR (1.3 to 1.6 dB for equal energy). Under flat fading with exact gains the static entry keeps an SNR lead at equal TER of 1.55 to 1.98 dB over 15 uncoded bits of equal energy (1.96 to 2.39 dB over 16 bits). A parity bit in place of the zero bit leads the trained entry with imperfect gains from 4.4 to 5.5 dB lower SNR at an NMSE of 0.05 or 0.1, and at an NMSE of 0.01 from about 15.9 dB in TER and 19.4 dB in SER (rows `spc` of `pm_oma15_classes.csv` and `pm_oma15_crossings.csv`) | `checks/exp_oma15.py --part uncoded`, `--part coded`, `--part extra`, `checks/exp_oma15_sem.py`, `checks/exp_oma15_nearfar.py`, `checks/exp_oma15_nmse.py`, then `checks/analyze_oma15.py`, `checks/crossings_nmse.py`, `checks/flat_gap.py` | `pm_oma15_uncoded.csv`, `pm_oma15_coded.csv`, `pm_oma15_sem.csv`, `pm_oma15_nearfar.csv`, `pm_oma15_classes.csv`, `pm_oma15_compare.csv`, `pm_oma15_crossings.csv` (rows `none16` and `rm16_valid` reproduce the released OMA rows) |
+| OMA with 15 bits per token (Section IV). As V = 30,522 < 2^15, the top bit of every 16-bit index is zero. Coded OMA decoded over the 2^15 codewords of the subcode of RM(2,5) moves the SNRs from which coded OMA leads by at most 0.16 dB. Uncoded OMA that sends 15 bits with the energy of the zero bit spread over them (+0.28 dB per bit), or that repeats one bit, changes no comparison stated in Section IV. With imperfect gains and an NMSE of 0.05 or 0.1 it leads the trained entry from 0.8 to 1.6 dB lower SNR (1.3 to 1.6 dB for equal energy). Under flat fading with exact gains the static entry keeps an SNR lead at equal TER of 1.55 to 1.98 dB over 15 uncoded bits of equal energy (1.96 to 2.39 dB over 16 bits). A parity bit in place of the zero bit leads the trained entry with imperfect gains from 4.4 to 5.5 dB lower SNR at an NMSE of 0.05 or 0.1, and at an NMSE of 0.01 from about 15.9 dB in TER and 19.4 dB in SER (rows `spc` of `pm_oma15_classes.csv` and `pm_oma15_crossings.csv`) | `checks/exp_oma15.py --part uncoded`, `--part coded`, `--part extra --snr 16`, `--part extra --snr 18 --chunk 5000 --seed_base 9600`, `checks/exp_oma15_sem.py`, `checks/exp_oma15_nearfar.py`, `checks/exp_oma15_nmse.py`, then `checks/analyze_oma15.py`, `checks/crossings.py`, `checks/crossings_nmse.py`, `checks/flat_gap.py` | `pm_oma15_uncoded.csv`, `pm_oma15_coded.csv`, `pm_oma15_extra_16.csv`, `pm_oma15_extra_18_c5000_s9600.csv`, `pm_oma15_sem.csv`, `pm_oma15_nearfar.csv`, `pm_oma15_classes.csv`, `pm_oma15_compare.csv`, `pm_oma15_crossings.csv` (rows `none16` and `rm16_valid` reproduce the released OMA rows, except one coded point at 2 dB, 8 taps, that differs by one error in 343,351, and the 18 dB point, 8 taps, adapted blocks, an independent run with other seeds, 29 errors in 10^8 frames against 36) |
 | Cost of the gains at the transmitter in the loss (9) (Section IV). If each user feeds back its ranking of the J blocks, U⌈log2 J!⌉ bits per update added to b_J, the adapted masks beat the static entry from F = 28.8 (J = 8) at rho = 0. Reciprocity with uplink pilots gives F = 16.5, and fed-back block metrics of one to three bits F = 32.8 to 41.2 | `checks/fbq.py`, then `checks/csi_table.py` (`checks/fb_table.py` prints the same losses without the pilots) | `pm_csi_table.csv` (column `fstar`), `pm_csi_fbq.csv` (TER with quantized block metrics, q = 0 reproduces `pm_semfig4_adapted.csv`) |
 | Decoding complexity (Section IV). Rule (4) takes V d multiply-accumulates per token and user (2 V d under frequency-selective fading), at most a sixth of the V d0 of the output layer of BERT (d0 = 768), against 2 V d / U for maximum-likelihood decoding of coded OMA | `checks/timing.py` (two runs) | `pm_decode_timing.csv` (columns `macs_per_token` and `us_per_token`) |
 
@@ -398,17 +398,31 @@ The scripts in `code/checks/` load the modules of `code/` and the masks in
 (`gauss_check.py`, `atom_diag.py`, `long_sim.py`, `iso_check.py`,
 `exp_oma15*.py`, `fbq.py`, `timing.py`) write to `code/checks/out/`, with
 the names of the released files without the prefix `pm_`. The tables
-(`summarize.py`, `groups.py`, `iso_rank.py`, `iso_summary.py`,
-`iso_check2.py`) read their inputs from the working folder, and
+(`summarize.py`, `groups.py`, `iso_summary.py`, `iso_check2.py`) read
+their inputs from the working folder, and `iso_rank.py`,
 `analyze_oma15.py`, `csi_table.py`, `fb_table.py`, `crossings*.py` and
-`flat_gap.py` take the paths as arguments. The released files carry the
-prefix `pm_`, `pm_iso_sim_bert.csv` is `iso_sim.csv`,
-`pm_iso_train_bert.json` is `iso_train.json`, and
-`pm_decode_timing.csv` stacks two runs of `timing.csv` (column `run`).
+`flat_gap.py` take the paths as arguments (`crossings.py` reads
+`pm_semfig2.csv`). The released files carry the prefix `pm_`,
+`pm_iso_sim_bert.csv` is `iso_sim.csv`, `pm_iso_sim_gtr.csv` is
+`iso_sim_gtr.csv`, `pm_iso_train_bert.json` is `iso_train.json`,
+`pm_csi_fbq.csv` is `fbq.csv`, and `pm_decode_timing.csv` stacks two
+runs of `timing.csv` (column `run`). `iso_rank.py`, `iso_check2.py` and
+`iso_summary.py` read `iso_sim_all.csv`, the two isotropy runs joined.
 From the released data alone, `summarize.py` reproduces
 `pm_gauss_table.csv`, `csi_table.py` reproduces `pm_csi_table.csv`,
-`iso_rank.py` reproduces `pm_iso_rank.json` and `crossings_nmse.py` the
-rows of `pm_oma15_crossings.csv` for the classes with estimation errors.
+`iso_rank.py` reproduces `pm_iso_rank.json`, `analyze_oma15.py`
+reproduces `pm_oma15_compare.csv` and the first rows of
+`pm_oma15_crossings.csv`, and `crossings_nmse.py` its rows for the classes
+with estimation errors. In `code/checks`:
+
+```bash
+head -n 1 ../../data/pm/pm_iso_sim_bert.csv > iso_sim_all.csv
+tail -n +2 -q ../../data/pm/pm_iso_sim_bert.csv ../../data/pm/pm_iso_sim_gtr.csv >> iso_sim_all.csv
+python3 iso_rank.py ../../data/pm/pm_boundov.csv iso_sim_all.csv
+mkdir -p out
+for f in uncoded coded extra_16 extra_18_c5000_s9600; do cp ../../data/pm/pm_oma15_$f.csv out/oma15_$f.csv; done
+python3 analyze_oma15.py ../../data/pm
+```
 The times of `pm_decode_timing.csv` come from an NVIDIA RTX PRO 5000
 Blackwell shared with other jobs and from one CPU thread of the same
 server, so they are upper values.

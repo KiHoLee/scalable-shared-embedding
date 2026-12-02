@@ -4,8 +4,9 @@ Released as data/pm/pm_oma15_compare.csv and data/pm/pm_oma15_crossings.csv
 (the out/ files below, renamed with the prefix pm_).
 
 Inputs: out/oma15_uncoded.csv, out/oma15_coded.csv, out/oma15_extra_*.csv
-(fs8 adapted long runs; replace the 2,000,000-frame rows of the same point
-when present), data/pm/pm_semfig2.csv (masks of Fig. 2), and
+(fs8 adapted long runs of exp_oma15.py --part extra --snr ...; replace the
+2,000,000-frame rows of the same point when present; released as
+data/pm/pm_oma15_extra_16.csv and pm_oma15_extra_18_c5000_s9600.csv), data/pm/pm_semfig2.csv (masks of Fig. 2), and
 data/pm/pm_content_ov_snr.csv (adapted masks with the overlap chosen for
 rho = 0.9, role best).
 

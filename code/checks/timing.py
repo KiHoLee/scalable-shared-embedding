@@ -16,7 +16,7 @@ chunk of the simulations). GPU: median of 200 (batch) or 2,000 (single)
 timed calls after 50 warm-up calls, torch.cuda.synchronize around each.
 CPU: one thread, median of 50 calls. Output out/timing.csv. Two runs are
 released as data/pm/pm_decode_timing.csv (column run). The counts V d per
-token support the complexity statement of the Conclusion.
+token support the complexity statement at the end of Section IV.
 The GPU is shared with other jobs, so the times are upper bounds.
 """
 from __future__ import annotations

@@ -1,0 +1,4 @@
+channel,placement,scheme,snr_db,frames,tokens,errors,ter,ser_sem,oor_errors
+fs8,adapted,rm16_valid,16,20000000,80000000,113,1.4125e-06,1.035349169e-06,0
+fs8,adapted,rm15_sub,16,20000000,80000000,114,1.425e-06,1.04379087e-06,1
+fs8,adapted,rm16_full,16,20000000,80000000,173,2.1625e-06,1.621340632e-06,61
